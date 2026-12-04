@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 
 from pydantic import Tag
 
-from ...core import WireDiscriminator
+from ...core import Unknown, WireDiscriminator
 from ..crowd_strike_access_condition_dto import CrowdStrikeAccessConditionDto, CrowdStrikeAccessConditionDtoDict
 from ..geo_ip_access_condition_dto import GeoIpAccessConditionDto, GeoIpAccessConditionDtoDict
 from ..time_access_condition_dto import TimeAccessConditionDto, TimeAccessConditionDtoDict
@@ -16,6 +16,7 @@ AccessConditionV2Dto: TypeAlias = Annotated[
         | Annotated[WizAccessConditionDto, Tag("WizIntegrationApi")]
         | Annotated[GeoIpAccessConditionDto, Tag("AembitGeoIPCondition")]
         | Annotated[TimeAccessConditionDto, Tag("AembitTimeCondition")]
+        | Unknown
     ),
     WireDiscriminator("integrationType"),
 ]

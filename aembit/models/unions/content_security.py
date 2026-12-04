@@ -1,14 +1,19 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
+from pydantic import Field
+
+from ...core import Unknown
 from ..crowd_strike_aidr_content_security_dto import (
     CrowdStrikeAidrContentSecurityDto,
     CrowdStrikeAidrContentSecurityDtoDict,
 )
 from .content_security_dto import ContentSecurityDto, ContentSecurityDtoDict
 
-ContentSecurity: TypeAlias = ContentSecurityDto | CrowdStrikeAidrContentSecurityDto
+ContentSecurity: TypeAlias = Annotated[
+    CrowdStrikeAidrContentSecurityDto | ContentSecurityDto | Unknown, Field(union_mode="left_to_right")
+]
 """Individual Content Security"""
 
-ContentSecurityDict: TypeAlias = ContentSecurityDtoDict | CrowdStrikeAidrContentSecurityDtoDict
+ContentSecurityDict: TypeAlias = CrowdStrikeAidrContentSecurityDtoDict | ContentSecurityDtoDict

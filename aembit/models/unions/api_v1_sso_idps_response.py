@@ -1,14 +1,20 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
+from pydantic import Field
+
+from ...core import Unknown
 from ..oidc_identity_provider_dto import OidcIdentityProviderDto, OidcIdentityProviderDtoDict
 from ..saml_identity_provider_dto import SamlIdentityProviderDto, SamlIdentityProviderDtoDict
 from .sso_identity_provider_dto import SsoIdentityProviderDto, SsoIdentityProviderDtoDict
 
-ApiV1SsoIdpsResponse: TypeAlias = SsoIdentityProviderDto | SamlIdentityProviderDto | OidcIdentityProviderDto
+ApiV1SsoIdpsResponse: TypeAlias = Annotated[
+    OidcIdentityProviderDto | SsoIdentityProviderDto | SamlIdentityProviderDto | Unknown,
+    Field(union_mode="left_to_right"),
+]
 """Individual SSO Identity Provider"""
 
 ApiV1SsoIdpsResponseDict: TypeAlias = (
-    SsoIdentityProviderDtoDict | SamlIdentityProviderDtoDict | OidcIdentityProviderDtoDict
+    OidcIdentityProviderDtoDict | SsoIdentityProviderDtoDict | SamlIdentityProviderDtoDict
 )

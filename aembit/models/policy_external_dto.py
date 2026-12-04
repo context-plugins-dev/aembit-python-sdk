@@ -7,10 +7,19 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .access_condition_dto import AccessConditionDto, AccessConditionDtoDict
-from .client_workload_external_dto2 import ClientWorkloadExternalDto2, ClientWorkloadExternalDto2Dict
-from .credential_provider_dto1 import CredentialProviderDto1, CredentialProviderDto1Dict
+from .client_workload_external_dto_policy_external_dto import (
+    ClientWorkloadExternalDtoPolicyExternalDto,
+    ClientWorkloadExternalDtoPolicyExternalDtoDict,
+)
+from .credential_provider_dto_policy_external_dto import (
+    CredentialProviderDtoPolicyExternalDto,
+    CredentialProviderDtoPolicyExternalDtoDict,
+)
 from .policy_note_dto import PolicyNoteDto, PolicyNoteDtoDict
-from .server_workload_external_dto1 import ServerWorkloadExternalDto1, ServerWorkloadExternalDto1Dict
+from .server_workload_external_dto_policy_external_dto import (
+    ServerWorkloadExternalDtoPolicyExternalDto,
+    ServerWorkloadExternalDtoPolicyExternalDtoDict,
+)
 from .tag_dto import TagDto, TagDtoDict
 from .trust_provider_dto import TrustProviderDto, TrustProviderDtoDict
 from .unions.content_security import ContentSecurity, ContentSecurityDict
@@ -39,7 +48,7 @@ class PolicyExternalDto(SdkBaseModel):
     resource_set: UUID = Field(alias="resourceSet")
     """ID of the Resource Set in which this Access Entity exists"""
 
-    client_workload: Optional[ClientWorkloadExternalDto2] = Field(default=UNSET, alias="clientWorkload")
+    client_workload: Optional[ClientWorkloadExternalDtoPolicyExternalDto] = Field(default=UNSET, alias="clientWorkload")
     """Details of the Client Workload associated with this Access Policy"""
 
     trust_providers: OptionalNullable[list[TrustProviderDto]] = Field(default=UNSET, alias="trustProviders")
@@ -51,10 +60,12 @@ class PolicyExternalDto(SdkBaseModel):
     content_security: OptionalNullable[list[ContentSecurity]] = Field(default=UNSET, alias="contentSecurity")
     """Details of the Content Security associated with this Access Policy"""
 
-    credential_provider: Optional[CredentialProviderDto1] = Field(default=UNSET, alias="credentialProvider")
+    credential_provider: Optional[CredentialProviderDtoPolicyExternalDto] = Field(
+        default=UNSET, alias="credentialProvider"
+    )
     """Credential Provider associated with this Access Policy"""
 
-    server_workload: Optional[ServerWorkloadExternalDto1] = Field(default=UNSET, alias="serverWorkload")
+    server_workload: Optional[ServerWorkloadExternalDtoPolicyExternalDto] = Field(default=UNSET, alias="serverWorkload")
     """Details of the Server Workload associated with this Access Policy"""
 
     policy_notes: OptionalNullable[list[PolicyNoteDto]] = Field(default=UNSET, alias="policyNotes")
@@ -72,10 +83,10 @@ class PolicyExternalDtoDict(TypedDict):
     created_by: NotRequired[str | None]
     modified_by: NotRequired[str | None]
     resource_set: UUID
-    client_workload: NotRequired[ClientWorkloadExternalDto2Dict]
+    client_workload: NotRequired[ClientWorkloadExternalDtoPolicyExternalDtoDict]
     trust_providers: NotRequired[list[TrustProviderDtoDict] | None]
     access_conditions: NotRequired[list[AccessConditionDtoDict] | None]
     content_security: NotRequired[list[ContentSecurityDict] | None]
-    credential_provider: NotRequired[CredentialProviderDto1Dict]
-    server_workload: NotRequired[ServerWorkloadExternalDto1Dict]
+    credential_provider: NotRequired[CredentialProviderDtoPolicyExternalDtoDict]
+    server_workload: NotRequired[ServerWorkloadExternalDtoPolicyExternalDtoDict]
     policy_notes: NotRequired[list[PolicyNoteDtoDict] | None]

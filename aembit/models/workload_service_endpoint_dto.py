@@ -5,9 +5,9 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .string_string_key_value_pair import StringStringKeyValuePair, StringStringKeyValuePairDict
-from .workload_service_authentication_dto2 import (
-    WorkloadServiceAuthenticationDto2,
-    WorkloadServiceAuthenticationDto2Dict,
+from .workload_service_authentication_dto_workload_service_endpoint_dto import (
+    WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto,
+    WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDtoDict,
 )
 
 
@@ -43,7 +43,7 @@ class WorkloadServiceEndpointDto(SdkBaseModel):
     tls: bool
     """The TLS encryption configuration which will be used by the Agent/Proxy"""
 
-    workload_service_authentication: Optional[WorkloadServiceAuthenticationDto2] = Field(
+    workload_service_authentication: Optional[WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto] = Field(
         default=UNSET, alias="workloadServiceAuthentication"
     )
     """Authentication configuration"""
@@ -68,7 +68,7 @@ class WorkloadServiceEndpointDtoDict(TypedDict):
     requested_tls: bool
     port: int
     tls: bool
-    workload_service_authentication: NotRequired[WorkloadServiceAuthenticationDto2Dict]
+    workload_service_authentication: NotRequired[WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDtoDict]
     tls_verification: str
     url_path: NotRequired[str | None]
     http_headers: NotRequired[list[StringStringKeyValuePairDict] | None]

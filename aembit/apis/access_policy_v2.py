@@ -607,7 +607,8 @@ class AccessPolicyV2WithRawResponse(BaseRawResponse[RawClient, Server]):
                 "/api/v2/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}"
             ),
             path_params=[
-                param[UUID]("clientWorkloadId", client_workload_id), param[UUID]("serverWorkloadId", server_workload_id)
+                param[UUID]("clientWorkloadId", client_workload_id),
+                param[UUID]("serverWorkloadId", server_workload_id),
             ],
             decoder=json_decoder[GetPolicyDto],
             error_mapper=get_access_policy_by_workloads_v2_error_mapper,
@@ -871,7 +872,8 @@ class AsyncAccessPolicyV2WithRawResponse(BaseRawResponse[AsyncRawClient, Server]
                 "/api/v2/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}"
             ),
             path_params=[
-                param[UUID]("clientWorkloadId", client_workload_id), param[UUID]("serverWorkloadId", server_workload_id)
+                param[UUID]("clientWorkloadId", client_workload_id),
+                param[UUID]("serverWorkloadId", server_workload_id),
             ],
             decoder=async_json_decoder[GetPolicyDto],
             error_mapper=get_access_policy_by_workloads_v2_error_mapper,

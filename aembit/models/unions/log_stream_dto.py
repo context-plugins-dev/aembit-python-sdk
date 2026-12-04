@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 
 from pydantic import Tag
 
-from ...core import WireDiscriminator
+from ...core import Unknown, WireDiscriminator
 from ..log_stream_awss3_destination_dto import LogStreamAwss3DestinationDto, LogStreamAwss3DestinationDtoDict
 from ..log_stream_crowdstrike_destination_dto import (
     LogStreamCrowdstrikeDestinationDto,
@@ -22,6 +22,7 @@ LogStreamDto: TypeAlias = Annotated[
         | Annotated[LogStreamAwss3DestinationDto, Tag("AwsS3Bucket")]
         | Annotated[LogStreamSplunkDestinationDto, Tag("SplunkHttpEventCollector")]
         | Annotated[LogStreamGcsBucketDestinationDto, Tag("GcsBucket")]
+        | Unknown
     ),
     WireDiscriminator("type"),
 ]

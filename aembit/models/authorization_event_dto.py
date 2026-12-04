@@ -8,30 +8,42 @@ from .authorization_event_atttestation_result_dto import (
     AuthorizationEventAtttestationResultDto,
     AuthorizationEventAtttestationResultDtoDict,
 )
-from .authorization_event_cp_result_dto2 import AuthorizationEventCpResultDto2, AuthorizationEventCpResultDto2Dict
-from .authorization_event_data_meta_dto2 import AuthorizationEventDataMetaDto2, AuthorizationEventDataMetaDto2Dict
+from .authorization_event_cp_result_dto_authorization_event_dto import (
+    AuthorizationEventCpResultDtoAuthorizationEventDto,
+    AuthorizationEventCpResultDtoAuthorizationEventDtoDict,
+)
+from .authorization_event_data_meta_dto_authorization_event_dto import (
+    AuthorizationEventDataMetaDtoAuthorizationEventDto,
+    AuthorizationEventDataMetaDtoAuthorizationEventDtoDict,
+)
 from .authorization_event_entity_result_dto import (
     AuthorizationEventEntityResultDto,
     AuthorizationEventEntityResultDtoDict,
 )
-from .authorization_event_entity_result_dto2 import (
-    AuthorizationEventEntityResultDto2,
-    AuthorizationEventEntityResultDto2Dict,
+from .authorization_event_entity_result_dto_authorization_event_dto import (
+    AuthorizationEventEntityResultDtoAuthorizationEventDto,
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoDict,
 )
-from .authorization_event_entity_result_dto4 import (
-    AuthorizationEventEntityResultDto4,
-    AuthorizationEventEntityResultDto4Dict,
+from .authorization_event_entity_result_dto_authorization_event_dto_variant_muzteg import (
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuzteg,
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuztegDict,
 )
-from .authorization_event_entity_result_dto7 import (
-    AuthorizationEventEntityResultDto7,
-    AuthorizationEventEntityResultDto7Dict,
+from .authorization_event_entity_result_dto_authorization_event_dto_variant_pswnjv import (
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjv,
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjvDict,
 )
 from .authorization_event_environment_data_dto import (
     AuthorizationEventEnvironmentDataDto,
     AuthorizationEventEnvironmentDataDtoDict,
 )
-from .authorization_event_outcome_dto2 import AuthorizationEventOutcomeDto2, AuthorizationEventOutcomeDto2Dict
-from .client_request_dto2 import ClientRequestDto2, ClientRequestDto2Dict
+from .authorization_event_outcome_dto_authorization_event_dto import (
+    AuthorizationEventOutcomeDtoAuthorizationEventDto,
+    AuthorizationEventOutcomeDtoAuthorizationEventDtoDict,
+)
+from .client_request_dto_authorization_event_dto import (
+    ClientRequestDtoAuthorizationEventDto,
+    ClientRequestDtoAuthorizationEventDtoDict,
+)
 
 
 class AuthorizationEventDto(SdkBaseModel):
@@ -40,17 +52,19 @@ class AuthorizationEventDto(SdkBaseModel):
     model_config = ConfigDict(extra="forbid")
 
     authorization_chain: OptionalNullable[list[str]] = Field(default=UNSET, alias="authorizationChain")
-    meta: Optional[AuthorizationEventDataMetaDto2] = UNSET
+    meta: Optional[AuthorizationEventDataMetaDtoAuthorizationEventDto] = UNSET
     """Metadata for an individual Aembit Access Authorization Event"""
 
-    outcome: Optional[AuthorizationEventOutcomeDto2] = UNSET
+    outcome: Optional[AuthorizationEventOutcomeDtoAuthorizationEventDto] = UNSET
     """Outcome information for an individual Aembit Access Authorization Event"""
 
-    client_request: Optional[ClientRequestDto2] = Field(default=UNSET, alias="clientRequest")
+    client_request: Optional[ClientRequestDtoAuthorizationEventDto] = Field(default=UNSET, alias="clientRequest")
     """Client Request information for an individual Aembit Access Authorization Event"""
 
     environment: Optional[AuthorizationEventEnvironmentDataDto] = UNSET
-    client_workload: Optional[AuthorizationEventEntityResultDto7] = Field(default=UNSET, alias="clientWorkload")
+    client_workload: Optional[AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjv] = Field(
+        default=UNSET, alias="clientWorkload"
+    )
     """Client Workload information for an individual Aembit Access Authorization Event"""
 
     client_workloads: OptionalNullable[list[AuthorizationEventEntityResultDto]] = Field(
@@ -58,7 +72,9 @@ class AuthorizationEventDto(SdkBaseModel):
     )
     """Client Workload information for an individual Aembit Access Authorization Event"""
 
-    server_workload: Optional[AuthorizationEventEntityResultDto2] = Field(default=UNSET, alias="serverWorkload")
+    server_workload: Optional[AuthorizationEventEntityResultDtoAuthorizationEventDto] = Field(
+        default=UNSET, alias="serverWorkload"
+    )
     """Server Workload information for an individual Aembit Access Authorization Event"""
 
     server_workloads: OptionalNullable[list[AuthorizationEventEntityResultDto]] = Field(
@@ -66,7 +82,9 @@ class AuthorizationEventDto(SdkBaseModel):
     )
     """Server Workload information for an individual Aembit Access Authorization Event"""
 
-    access_policy: Optional[AuthorizationEventEntityResultDto4] = Field(default=UNSET, alias="accessPolicy")
+    access_policy: Optional[AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuzteg] = Field(
+        default=UNSET, alias="accessPolicy"
+    )
     """Access Policy information for an individual Aembit Access Authorization Event"""
 
     access_policies: OptionalNullable[list[AuthorizationEventEntityResultDto]] = Field(
@@ -89,7 +107,9 @@ class AuthorizationEventDto(SdkBaseModel):
     )
     """Content Security information for an individual Aembit Access Authorization Event"""
 
-    credential_provider: Optional[AuthorizationEventCpResultDto2] = Field(default=UNSET, alias="credentialProvider")
+    credential_provider: Optional[AuthorizationEventCpResultDtoAuthorizationEventDto] = Field(
+        default=UNSET, alias="credentialProvider"
+    )
     """Credential Provider information for an individual Aembit Access Authorization Event"""
 
     user: OptionalNullable[str] = UNSET
@@ -98,18 +118,18 @@ class AuthorizationEventDto(SdkBaseModel):
 
 class AuthorizationEventDtoDict(TypedDict):
     authorization_chain: NotRequired[list[str] | None]
-    meta: NotRequired[AuthorizationEventDataMetaDto2Dict]
-    outcome: NotRequired[AuthorizationEventOutcomeDto2Dict]
-    client_request: NotRequired[ClientRequestDto2Dict]
+    meta: NotRequired[AuthorizationEventDataMetaDtoAuthorizationEventDtoDict]
+    outcome: NotRequired[AuthorizationEventOutcomeDtoAuthorizationEventDtoDict]
+    client_request: NotRequired[ClientRequestDtoAuthorizationEventDtoDict]
     environment: NotRequired[AuthorizationEventEnvironmentDataDtoDict]
-    client_workload: NotRequired[AuthorizationEventEntityResultDto7Dict]
+    client_workload: NotRequired[AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjvDict]
     client_workloads: NotRequired[list[AuthorizationEventEntityResultDtoDict] | None]
-    server_workload: NotRequired[AuthorizationEventEntityResultDto2Dict]
+    server_workload: NotRequired[AuthorizationEventEntityResultDtoAuthorizationEventDtoDict]
     server_workloads: NotRequired[list[AuthorizationEventEntityResultDtoDict] | None]
-    access_policy: NotRequired[AuthorizationEventEntityResultDto4Dict]
+    access_policy: NotRequired[AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuztegDict]
     access_policies: NotRequired[list[AuthorizationEventEntityResultDtoDict] | None]
     trust_providers: NotRequired[list[AuthorizationEventAtttestationResultDtoDict] | None]
     access_conditions: NotRequired[list[AuthorizationEventAtttestationResultDtoDict] | None]
     content_security: NotRequired[list[AuthorizationEventAtttestationResultDtoDict] | None]
-    credential_provider: NotRequired[AuthorizationEventCpResultDto2Dict]
+    credential_provider: NotRequired[AuthorizationEventCpResultDtoAuthorizationEventDtoDict]
     user: NotRequired[str | None]

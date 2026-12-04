@@ -6,10 +6,10 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .audit_actor_dto2 import AuditActorDto2, AuditActorDto2Dict
-from .audit_client_dto1 import AuditClientDto1, AuditClientDto1Dict
-from .audit_outcome_dto2 import AuditOutcomeDto2, AuditOutcomeDto2Dict
-from .event_result_dto2 import EventResultDto2, EventResultDto2Dict
+from .audit_actor_dto_audit_log_dto import AuditActorDtoAuditLogDto, AuditActorDtoAuditLogDtoDict
+from .audit_client_dto_audit_log_dto import AuditClientDtoAuditLogDto, AuditClientDtoAuditLogDtoDict
+from .audit_outcome_dto_audit_log_dto import AuditOutcomeDtoAuditLogDto, AuditOutcomeDtoAuditLogDtoDict
+from .event_result_dto_audit_log_dto import EventResultDtoAuditLogDto, EventResultDtoAuditLogDtoDict
 
 
 class AuditLogDto(SdkBaseModel):
@@ -26,7 +26,7 @@ class AuditLogDto(SdkBaseModel):
     category: OptionalNullable[str] = UNSET
     """Category of an Aembit Audit Log (e.g. Users, AccessPolicies, Workloads, etc.)"""
 
-    actor: Optional[AuditActorDto2] = UNSET
+    actor: Optional[AuditActorDtoAuditLogDto] = UNSET
     """Actor DTO of an Aembit Audit Log"""
 
     activity: OptionalNullable[str] = UNSET
@@ -35,13 +35,13 @@ class AuditLogDto(SdkBaseModel):
     target: OptionalNullable[str] = UNSET
     """Target of an Aembit Audit Log"""
 
-    client: Optional[AuditClientDto1] = UNSET
+    client: Optional[AuditClientDtoAuditLogDto] = UNSET
     """Remote Client DTO of an Aembit Audit Log"""
 
-    outcome: Optional[AuditOutcomeDto2] = UNSET
+    outcome: Optional[AuditOutcomeDtoAuditLogDto] = UNSET
     """Outcome DTO of an Aembit Audit Log"""
 
-    trust_provider: Optional[EventResultDto2] = Field(default=UNSET, alias="trustProvider")
+    trust_provider: Optional[EventResultDtoAuditLogDto] = Field(default=UNSET, alias="trustProvider")
     """Attestation Result DTO for an AgentController of an Aembit Audit Log"""
 
     severity: OptionalNullable[str] = UNSET
@@ -55,11 +55,11 @@ class AuditLogDtoDict(TypedDict):
     external_id: NotRequired[UUID]
     resource_set_id: NotRequired[UUID]
     category: NotRequired[str | None]
-    actor: NotRequired[AuditActorDto2Dict]
+    actor: NotRequired[AuditActorDtoAuditLogDtoDict]
     activity: NotRequired[str | None]
     target: NotRequired[str | None]
-    client: NotRequired[AuditClientDto1Dict]
-    outcome: NotRequired[AuditOutcomeDto2Dict]
-    trust_provider: NotRequired[EventResultDto2Dict]
+    client: NotRequired[AuditClientDtoAuditLogDtoDict]
+    outcome: NotRequired[AuditOutcomeDtoAuditLogDtoDict]
+    trust_provider: NotRequired[EventResultDtoAuditLogDtoDict]
     severity: NotRequired[str | None]
     created_at: NotRequired[RFC3339DateTime]

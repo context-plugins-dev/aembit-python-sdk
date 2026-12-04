@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -56,7 +57,7 @@ from .core import (
     RetryOptionsOrDict,
     SdkHook,
     SdkHooksDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -71,8 +72,8 @@ class AembitClient(BaseAembitClient[RawClient]):
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        bearer_auth: str | None = None,
-        edge_api_auth: str | None = None,
+        bearer_auth: str | Callable[[], str] | None = None,
+        edge_api_auth: str | Callable[[], str] | None = None,
     ) -> None:
         super().__init__(
             base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -91,9 +92,19 @@ class AembitClient(BaseAembitClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("AEMBIT_BEARER_AUTH", "").strip() or None
+        if edge_api_auth is None:
+            edge_api_auth = os.environ.get("AEMBIT_EDGE_API_AUTH", "").strip() or None
         self._auth = AuthSchemes(
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
-            edge_api_auth=BearerAuthScheme(edge_api_auth) if edge_api_auth is not None else no_auth,
+            bearer_auth=(
+                BearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
+            edge_api_auth=(
+                BearerAuthScheme(edge_api_auth)
+                if edge_api_auth is not None
+                else UnconfiguredAuthScheme("edge_api_auth")
+            ),
         )
 
     @cached_property

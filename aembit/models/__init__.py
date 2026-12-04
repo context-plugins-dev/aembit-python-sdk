@@ -16,38 +16,44 @@ from .agent_controller_patch_dto import AgentControllerPatchDto, AgentController
 from .agent_controller_tag_dto import AgentControllerTagDto, AgentControllerTagDtoDict
 from .agent_controller_tls_certificate_dto import AgentControllerTlsCertificateDto, AgentControllerTlsCertificateDtoDict
 from .audit_actor_dto import AuditActorDto, AuditActorDtoDict
-from .audit_actor_dto2 import AuditActorDto2, AuditActorDto2Dict
+from .audit_actor_dto_audit_log_dto import AuditActorDtoAuditLogDto, AuditActorDtoAuditLogDtoDict
 from .audit_client_dto import AuditClientDto, AuditClientDtoDict
-from .audit_client_dto1 import AuditClientDto1, AuditClientDto1Dict
+from .audit_client_dto_audit_log_dto import AuditClientDtoAuditLogDto, AuditClientDtoAuditLogDtoDict
 from .audit_log_dto import AuditLogDto, AuditLogDtoDict
 from .audit_log_list_dto import AuditLogListDto, AuditLogListDtoDict
 from .audit_outcome_dto import AuditOutcomeDto, AuditOutcomeDtoDict
-from .audit_outcome_dto2 import AuditOutcomeDto2, AuditOutcomeDto2Dict
+from .audit_outcome_dto_audit_log_dto import AuditOutcomeDtoAuditLogDto, AuditOutcomeDtoAuditLogDtoDict
 from .auth_request import AuthRequest, AuthRequestDict
 from .authorization_event_atttestation_result_dto import (
     AuthorizationEventAtttestationResultDto,
     AuthorizationEventAtttestationResultDtoDict,
 )
 from .authorization_event_cp_result_dto import AuthorizationEventCpResultDto, AuthorizationEventCpResultDtoDict
-from .authorization_event_cp_result_dto2 import AuthorizationEventCpResultDto2, AuthorizationEventCpResultDto2Dict
+from .authorization_event_cp_result_dto_authorization_event_dto import (
+    AuthorizationEventCpResultDtoAuthorizationEventDto,
+    AuthorizationEventCpResultDtoAuthorizationEventDtoDict,
+)
 from .authorization_event_data_meta_dto import AuthorizationEventDataMetaDto, AuthorizationEventDataMetaDtoDict
-from .authorization_event_data_meta_dto2 import AuthorizationEventDataMetaDto2, AuthorizationEventDataMetaDto2Dict
+from .authorization_event_data_meta_dto_authorization_event_dto import (
+    AuthorizationEventDataMetaDtoAuthorizationEventDto,
+    AuthorizationEventDataMetaDtoAuthorizationEventDtoDict,
+)
 from .authorization_event_dto import AuthorizationEventDto, AuthorizationEventDtoDict
 from .authorization_event_entity_result_dto import (
     AuthorizationEventEntityResultDto,
     AuthorizationEventEntityResultDtoDict,
 )
-from .authorization_event_entity_result_dto2 import (
-    AuthorizationEventEntityResultDto2,
-    AuthorizationEventEntityResultDto2Dict,
+from .authorization_event_entity_result_dto_authorization_event_dto import (
+    AuthorizationEventEntityResultDtoAuthorizationEventDto,
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoDict,
 )
-from .authorization_event_entity_result_dto4 import (
-    AuthorizationEventEntityResultDto4,
-    AuthorizationEventEntityResultDto4Dict,
+from .authorization_event_entity_result_dto_authorization_event_dto_variant_muzteg import (
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuzteg,
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuztegDict,
 )
-from .authorization_event_entity_result_dto7 import (
-    AuthorizationEventEntityResultDto7,
-    AuthorizationEventEntityResultDto7Dict,
+from .authorization_event_entity_result_dto_authorization_event_dto_variant_pswnjv import (
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjv,
+    AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjvDict,
 )
 from .authorization_event_environment_data_dto import (
     AuthorizationEventEnvironmentDataDto,
@@ -55,7 +61,10 @@ from .authorization_event_environment_data_dto import (
 )
 from .authorization_event_list_dto import AuthorizationEventListDto, AuthorizationEventListDtoDict
 from .authorization_event_outcome_dto import AuthorizationEventOutcomeDto, AuthorizationEventOutcomeDtoDict
-from .authorization_event_outcome_dto2 import AuthorizationEventOutcomeDto2, AuthorizationEventOutcomeDto2Dict
+from .authorization_event_outcome_dto_authorization_event_dto import (
+    AuthorizationEventOutcomeDtoAuthorizationEventDto,
+    AuthorizationEventOutcomeDtoAuthorizationEventDtoDict,
+)
 from .aws_dto import AwsDto, AwsDtoDict
 from .aws_ecs_dto import AwsEcsDto, AwsEcsDtoDict
 from .aws_iam_role_cpi_dto import AwsIamRoleCpiDto, AwsIamRoleCpiDtoDict
@@ -67,20 +76,29 @@ from .azure_entra_federation_credential_provider_integration_dto import (
 )
 from .client_identifier_external_dto import ClientIdentifierExternalDto, ClientIdentifierExternalDtoDict
 from .client_request_dto import ClientRequestDto, ClientRequestDtoDict
-from .client_request_dto2 import ClientRequestDto2, ClientRequestDto2Dict
+from .client_request_dto_authorization_event_dto import (
+    ClientRequestDtoAuthorizationEventDto,
+    ClientRequestDtoAuthorizationEventDtoDict,
+)
 from .client_workload_details import ClientWorkloadDetails, ClientWorkloadDetailsDict
-from .client_workload_details1 import ClientWorkloadDetails1, ClientWorkloadDetails1Dict
-from .client_workload_details1_aembit_edge_credentials_api import (
-    ClientWorkloadDetails1AembitEdgeCredentialsApi,
-    ClientWorkloadDetails1AembitEdgeCredentialsApiDict,
+from .client_workload_details_auth_request import ClientWorkloadDetailsAuthRequest, ClientWorkloadDetailsAuthRequestDict
+from .client_workload_details_credentials_request import (
+    ClientWorkloadDetailsCredentialsRequest,
+    ClientWorkloadDetailsCredentialsRequestDict,
 )
 from .client_workload_external_dto import ClientWorkloadExternalDto, ClientWorkloadExternalDtoDict
-from .client_workload_external_dto2 import ClientWorkloadExternalDto2, ClientWorkloadExternalDto2Dict
+from .client_workload_external_dto_policy_external_dto import (
+    ClientWorkloadExternalDtoPolicyExternalDto,
+    ClientWorkloadExternalDtoPolicyExternalDtoDict,
+)
 from .client_workload_identity_dto import ClientWorkloadIdentityDto, ClientWorkloadIdentityDtoDict
 from .client_workload_list_dto import ClientWorkloadListDto, ClientWorkloadListDtoDict
 from .client_workload_patch_dto import ClientWorkloadPatchDto, ClientWorkloadPatchDtoDict
 from .connection_metadata import ConnectionMetadata, ConnectionMetadataDict
-from .connection_metadata1 import ConnectionMetadata1, ConnectionMetadata1Dict
+from .connection_metadata_credentials_request import (
+    ConnectionMetadataCredentialsRequest,
+    ConnectionMetadataCredentialsRequestDict,
+)
 from .content_security_dto_list_dto import ContentSecurityDtoListDto, ContentSecurityDtoListDtoDict
 from .content_security_patch_dto import ContentSecurityPatchDto, ContentSecurityPatchDtoDict
 from .cp_aws_sts_v2_dto import CpAwsStsV2Dto, CpAwsStsV2DtoDict
@@ -109,7 +127,10 @@ from .cp_type_username_password_uiv2_dto import CpTypeUsernamePasswordUiv2Dto, C
 from .cp_type_vault_client_token_v2_dto import CpTypeVaultClientTokenV2Dto, CpTypeVaultClientTokenV2DtoDict
 from .create_policy_dto import CreatePolicyDto, CreatePolicyDtoDict
 from .credential_provider_dto import CredentialProviderDto, CredentialProviderDtoDict
-from .credential_provider_dto1 import CredentialProviderDto1, CredentialProviderDto1Dict
+from .credential_provider_dto_policy_external_dto import (
+    CredentialProviderDtoPolicyExternalDto,
+    CredentialProviderDtoPolicyExternalDtoDict,
+)
 from .credential_provider_integration_patch_dto import (
     CredentialProviderIntegrationPatchDto,
     CredentialProviderIntegrationPatchDtoDict,
@@ -126,7 +147,10 @@ from .credential_provider_v2_dto_credential_provider_list_dto import (
 )
 from .credentials_request import CredentialsRequest, CredentialsRequestDict
 from .credentials_response import CredentialsResponse, CredentialsResponseDict
-from .credentials_response2 import CredentialsResponse2, CredentialsResponse2Dict
+from .credentials_response_edge_api_get_credentials import (
+    CredentialsResponseEdgeApiGetCredentials,
+    CredentialsResponseEdgeApiGetCredentialsDict,
+)
 from .crowd_strike_access_condition_dto import CrowdStrikeAccessConditionDto, CrowdStrikeAccessConditionDtoDict
 from .crowd_strike_aidr_content_security_dto import (
     CrowdStrikeAidrContentSecurityDto,
@@ -138,10 +162,16 @@ from .discovery_integration_dto import DiscoveryIntegrationDto, DiscoveryIntegra
 from .discovery_integration_list_dto import DiscoveryIntegrationListDto, DiscoveryIntegrationListDtoDict
 from .discovery_integration_patch_dto import DiscoveryIntegrationPatchDto, DiscoveryIntegrationPatchDtoDict
 from .edge_credentials import EdgeCredentials, EdgeCredentialsDict
-from .edge_credentials2 import EdgeCredentials2, EdgeCredentials2Dict
+from .edge_credentials_credentials_response import (
+    EdgeCredentialsCredentialsResponse,
+    EdgeCredentialsCredentialsResponseDict,
+)
 from .entity_meta_dto import EntityMetaDto, EntityMetaDtoDict
-from .entity_meta_dto1 import EntityMetaDto1, EntityMetaDto1Dict
-from .entity_meta_dto2 import EntityMetaDto2, EntityMetaDto2Dict
+from .entity_meta_dto_get_policy_dto import EntityMetaDtoGetPolicyDto, EntityMetaDtoGetPolicyDtoDict
+from .entity_meta_dto_get_policy_dto_variant_xsdrvt import (
+    EntityMetaDtoGetPolicyDtoVariantXsdrvt,
+    EntityMetaDtoGetPolicyDtoVariantXsdrvtDict,
+)
 from .entity_patch_dto import EntityPatchDto, EntityPatchDtoDict
 from .environment_dto import EnvironmentDto, EnvironmentDtoDict
 from .event_dto import EventDto, EventDtoDict
@@ -150,10 +180,27 @@ from .event_meta_dto import EventMetaDto, EventMetaDtoDict
 from .event_network_dto import EventNetworkDto, EventNetworkDtoDict
 from .event_outcome_dto import EventOutcomeDto, EventOutcomeDtoDict
 from .event_result_dto import EventResultDto, EventResultDtoDict
-from .event_result_dto2 import EventResultDto2, EventResultDto2Dict
+from .event_result_dto_audit_log_dto import EventResultDtoAuditLogDto, EventResultDtoAuditLogDtoDict
 from .gcp_attestation_dto import GcpAttestationDto, GcpAttestationDtoDict
 from .generic_response_dto import GenericResponseDto, GenericResponseDtoDict
-from .generic_response_dto1 import GenericResponseDto1, GenericResponseDto1Dict
+from .generic_response_dto_edge_api_auth import GenericResponseDtoEdgeApiAuth, GenericResponseDtoEdgeApiAuthDict
+from .generic_response_dto_edge_api_get_credentials import (
+    GenericResponseDtoEdgeApiGetCredentials,
+    GenericResponseDtoEdgeApiGetCredentialsDict,
+)
+from .generic_response_dto_error import GenericResponseDtoError, GenericResponseDtoErrorDict
+from .generic_response_dto_get_signon_policy import (
+    GenericResponseDtoGetSignonPolicy,
+    GenericResponseDtoGetSignonPolicyDict,
+)
+from .generic_response_dto_put_mfa_signon_policy import (
+    GenericResponseDtoPutMfaSignonPolicy,
+    GenericResponseDtoPutMfaSignonPolicyDict,
+)
+from .generic_response_dto_put_sso_signon_policy import (
+    GenericResponseDtoPutSsoSignonPolicy,
+    GenericResponseDtoPutSsoSignonPolicyDict,
+)
 from .geo_ip_access_condition_dto import GeoIpAccessConditionDto, GeoIpAccessConditionDtoDict
 from .geo_ip_access_condition_location_dto import GeoIpAccessConditionLocationDto, GeoIpAccessConditionLocationDtoDict
 from .geo_ip_access_condition_subdivision_dto import (
@@ -172,7 +219,7 @@ from .health_dto import HealthDto, HealthDtoDict
 from .host_dto import HostDto, HostDtoDict
 from .identity_token_attestation_dto import IdentityTokenAttestationDto, IdentityTokenAttestationDtoDict
 from .integration_dto import IntegrationDto, IntegrationDtoDict
-from .integration_dto2 import IntegrationDto2, IntegrationDto2Dict
+from .integration_dto_access_condition_dto import IntegrationDtoAccessConditionDto, IntegrationDtoAccessConditionDtoDict
 from .integration_dto_integration_list_dto import IntegrationDtoIntegrationListDto, IntegrationDtoIntegrationListDtoDict
 from .integration_patch_dto import IntegrationPatchDto, IntegrationPatchDtoDict
 from .integration_v2_dto_integration_list_dto import (
@@ -247,9 +294,15 @@ from .routing_patch_dto import RoutingPatchDto, RoutingPatchDtoDict
 from .saml_identity_provider_dto import SamlIdentityProviderDto, SamlIdentityProviderDtoDict
 from .sensors_dto import SensorsDto, SensorsDtoDict
 from .server_workload_details import ServerWorkloadDetails, ServerWorkloadDetailsDict
-from .server_workload_details1 import ServerWorkloadDetails1, ServerWorkloadDetails1Dict
+from .server_workload_details_credentials_request import (
+    ServerWorkloadDetailsCredentialsRequest,
+    ServerWorkloadDetailsCredentialsRequestDict,
+)
 from .server_workload_external_dto import ServerWorkloadExternalDto, ServerWorkloadExternalDtoDict
-from .server_workload_external_dto1 import ServerWorkloadExternalDto1, ServerWorkloadExternalDto1Dict
+from .server_workload_external_dto_policy_external_dto import (
+    ServerWorkloadExternalDtoPolicyExternalDto,
+    ServerWorkloadExternalDtoPolicyExternalDtoDict,
+)
 from .server_workload_list_dto import ServerWorkloadListDto, ServerWorkloadListDtoDict
 from .setting_dto import SettingDto, SettingDtoDict
 from .sso_identity_provider_dto_list_dto import SsoIdentityProviderDtoListDto, SsoIdentityProviderDtoListDtoDict
@@ -271,7 +324,10 @@ from .time_access_condition_schedule_dto import TimeAccessConditionScheduleDto, 
 from .time_access_condition_timezone_dto import TimeAccessConditionTimezoneDto, TimeAccessConditionTimezoneDtoDict
 from .token_dto import TokenDto, TokenDtoDict
 from .trust_provider_dto import TrustProviderDto, TrustProviderDtoDict
-from .trust_provider_dto2 import TrustProviderDto2, TrustProviderDto2Dict
+from .trust_provider_dto_agent_controller_dto import (
+    TrustProviderDtoAgentControllerDto,
+    TrustProviderDtoAgentControllerDtoDict,
+)
 from .trust_provider_item_dto import TrustProviderItemDto, TrustProviderItemDtoDict
 from .trust_provider_list_dto import TrustProviderListDto, TrustProviderListDtoDict
 from .trust_provider_match_rule_dto import TrustProviderMatchRuleDto, TrustProviderMatchRuleDtoDict
@@ -338,7 +394,7 @@ from .unions import (
     SsoIdentityProviderDtoDict,
 )
 from .user_agent_dto import UserAgentDto, UserAgentDtoDict
-from .user_agent_dto2 import UserAgentDto2, UserAgentDto2Dict
+from .user_agent_dto_audit_client_dto import UserAgentDtoAuditClientDto, UserAgentDtoAuditClientDtoDict
 from .user_dto import UserDto, UserDtoDict
 from .user_list_dto import UserListDto, UserListDtoDict
 from .user_patch_dto import UserPatchDto, UserPatchDtoDict
@@ -347,15 +403,21 @@ from .week_day_dto import WeekDayDto, WeekDayDtoDict
 from .wiz_access_condition_dto import WizAccessConditionDto, WizAccessConditionDtoDict
 from .wiz_integration_dto import WizIntegrationDto, WizIntegrationDtoDict
 from .workload_external_dto import WorkloadExternalDto, WorkloadExternalDtoDict
-from .workload_external_dto1 import WorkloadExternalDto1, WorkloadExternalDto1Dict
-from .workload_external_dto3 import WorkloadExternalDto3, WorkloadExternalDto3Dict
+from .workload_external_dto_policy_dto import WorkloadExternalDtoPolicyDto, WorkloadExternalDtoPolicyDtoDict
+from .workload_external_dto_policy_dto_variant_evtsdy import (
+    WorkloadExternalDtoPolicyDtoVariantEvtsdy,
+    WorkloadExternalDtoPolicyDtoVariantEvtsdyDict,
+)
 from .workload_service_authentication_dto import WorkloadServiceAuthenticationDto, WorkloadServiceAuthenticationDtoDict
-from .workload_service_authentication_dto2 import (
-    WorkloadServiceAuthenticationDto2,
-    WorkloadServiceAuthenticationDto2Dict,
+from .workload_service_authentication_dto_workload_service_endpoint_dto import (
+    WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto,
+    WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDtoDict,
 )
 from .workload_service_endpoint_dto import WorkloadServiceEndpointDto, WorkloadServiceEndpointDtoDict
-from .workload_service_endpoint_dto2 import WorkloadServiceEndpointDto2, WorkloadServiceEndpointDto2Dict
+from .workload_service_endpoint_dto_server_workload_external_dto import (
+    WorkloadServiceEndpointDtoServerWorkloadExternalDto,
+    WorkloadServiceEndpointDtoServerWorkloadExternalDtoDict,
+)
 
 __all__ = [
     "enums",
@@ -413,50 +475,50 @@ __all__ = [
     "ApiV2IntegrationsResponse",
     "ApiV2IntegrationsResponseDict",
     "AuditActorDto",
-    "AuditActorDto2",
-    "AuditActorDto2Dict",
+    "AuditActorDtoAuditLogDto",
+    "AuditActorDtoAuditLogDtoDict",
     "AuditActorDtoDict",
     "AuditClientDto",
-    "AuditClientDto1",
-    "AuditClientDto1Dict",
+    "AuditClientDtoAuditLogDto",
+    "AuditClientDtoAuditLogDtoDict",
     "AuditClientDtoDict",
     "AuditLogDto",
     "AuditLogDtoDict",
     "AuditLogListDto",
     "AuditLogListDtoDict",
     "AuditOutcomeDto",
-    "AuditOutcomeDto2",
-    "AuditOutcomeDto2Dict",
+    "AuditOutcomeDtoAuditLogDto",
+    "AuditOutcomeDtoAuditLogDtoDict",
     "AuditOutcomeDtoDict",
     "AuthRequest",
     "AuthRequestDict",
     "AuthorizationEventAtttestationResultDto",
     "AuthorizationEventAtttestationResultDtoDict",
     "AuthorizationEventCpResultDto",
-    "AuthorizationEventCpResultDto2",
-    "AuthorizationEventCpResultDto2Dict",
+    "AuthorizationEventCpResultDtoAuthorizationEventDto",
+    "AuthorizationEventCpResultDtoAuthorizationEventDtoDict",
     "AuthorizationEventCpResultDtoDict",
     "AuthorizationEventDataMetaDto",
-    "AuthorizationEventDataMetaDto2",
-    "AuthorizationEventDataMetaDto2Dict",
+    "AuthorizationEventDataMetaDtoAuthorizationEventDto",
+    "AuthorizationEventDataMetaDtoAuthorizationEventDtoDict",
     "AuthorizationEventDataMetaDtoDict",
     "AuthorizationEventDto",
     "AuthorizationEventDtoDict",
     "AuthorizationEventEntityResultDto",
-    "AuthorizationEventEntityResultDto2",
-    "AuthorizationEventEntityResultDto2Dict",
-    "AuthorizationEventEntityResultDto4",
-    "AuthorizationEventEntityResultDto4Dict",
-    "AuthorizationEventEntityResultDto7",
-    "AuthorizationEventEntityResultDto7Dict",
+    "AuthorizationEventEntityResultDtoAuthorizationEventDto",
+    "AuthorizationEventEntityResultDtoAuthorizationEventDtoDict",
+    "AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuzteg",
+    "AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantMuztegDict",
+    "AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjv",
+    "AuthorizationEventEntityResultDtoAuthorizationEventDtoVariantPswnjvDict",
     "AuthorizationEventEntityResultDtoDict",
     "AuthorizationEventEnvironmentDataDto",
     "AuthorizationEventEnvironmentDataDtoDict",
     "AuthorizationEventListDto",
     "AuthorizationEventListDtoDict",
     "AuthorizationEventOutcomeDto",
-    "AuthorizationEventOutcomeDto2",
-    "AuthorizationEventOutcomeDto2Dict",
+    "AuthorizationEventOutcomeDtoAuthorizationEventDto",
+    "AuthorizationEventOutcomeDtoAuthorizationEventDtoDict",
     "AuthorizationEventOutcomeDtoDict",
     "AwsDto",
     "AwsDtoDict",
@@ -473,19 +535,19 @@ __all__ = [
     "ClientIdentifierExternalDto",
     "ClientIdentifierExternalDtoDict",
     "ClientRequestDto",
-    "ClientRequestDto2",
-    "ClientRequestDto2Dict",
+    "ClientRequestDtoAuthorizationEventDto",
+    "ClientRequestDtoAuthorizationEventDtoDict",
     "ClientRequestDtoDict",
     "ClientWorkloadDetails",
-    "ClientWorkloadDetails1",
-    "ClientWorkloadDetails1AembitEdgeCredentialsApi",
-    "ClientWorkloadDetails1AembitEdgeCredentialsApiDict",
-    "ClientWorkloadDetails1Dict",
+    "ClientWorkloadDetailsAuthRequest",
+    "ClientWorkloadDetailsAuthRequestDict",
+    "ClientWorkloadDetailsCredentialsRequest",
+    "ClientWorkloadDetailsCredentialsRequestDict",
     "ClientWorkloadDetailsDict",
     "ClientWorkloadExternalDto",
-    "ClientWorkloadExternalDto2",
-    "ClientWorkloadExternalDto2Dict",
     "ClientWorkloadExternalDtoDict",
+    "ClientWorkloadExternalDtoPolicyExternalDto",
+    "ClientWorkloadExternalDtoPolicyExternalDtoDict",
     "ClientWorkloadIdentityDto",
     "ClientWorkloadIdentityDtoDict",
     "ClientWorkloadListDto",
@@ -493,8 +555,8 @@ __all__ = [
     "ClientWorkloadPatchDto",
     "ClientWorkloadPatchDtoDict",
     "ConnectionMetadata",
-    "ConnectionMetadata1",
-    "ConnectionMetadata1Dict",
+    "ConnectionMetadataCredentialsRequest",
+    "ConnectionMetadataCredentialsRequestDict",
     "ConnectionMetadataDict",
     "ContentSecurity",
     "ContentSecurityDict",
@@ -539,9 +601,9 @@ __all__ = [
     "CredentialProvider",
     "CredentialProviderDict",
     "CredentialProviderDto",
-    "CredentialProviderDto1",
-    "CredentialProviderDto1Dict",
     "CredentialProviderDtoDict",
+    "CredentialProviderDtoPolicyExternalDto",
+    "CredentialProviderDtoPolicyExternalDtoDict",
     "CredentialProviderIntegrationDto",
     "CredentialProviderIntegrationDtoDict",
     "CredentialProviderIntegrationPatchDto",
@@ -559,9 +621,9 @@ __all__ = [
     "CredentialsRequest",
     "CredentialsRequestDict",
     "CredentialsResponse",
-    "CredentialsResponse2",
-    "CredentialsResponse2Dict",
     "CredentialsResponseDict",
+    "CredentialsResponseEdgeApiGetCredentials",
+    "CredentialsResponseEdgeApiGetCredentialsDict",
     "CrowdStrikeAccessConditionDto",
     "CrowdStrikeAccessConditionDtoDict",
     "CrowdStrikeAidrContentSecurityDto",
@@ -577,19 +639,19 @@ __all__ = [
     "DiscoveryIntegrationPatchDto",
     "DiscoveryIntegrationPatchDtoDict",
     "EdgeCredentials",
-    "EdgeCredentials2",
-    "EdgeCredentials2Dict",
+    "EdgeCredentialsCredentialsResponse",
+    "EdgeCredentialsCredentialsResponseDict",
     "EdgeCredentialsDict",
     "Entity",
     "EntityAembitCloudSsoIdentityProviderApi",
     "EntityAembitCloudSsoIdentityProviderApiDict",
     "EntityDict",
     "EntityMetaDto",
-    "EntityMetaDto1",
-    "EntityMetaDto1Dict",
-    "EntityMetaDto2",
-    "EntityMetaDto2Dict",
     "EntityMetaDtoDict",
+    "EntityMetaDtoGetPolicyDto",
+    "EntityMetaDtoGetPolicyDtoDict",
+    "EntityMetaDtoGetPolicyDtoVariantXsdrvt",
+    "EntityMetaDtoGetPolicyDtoVariantXsdrvtDict",
     "EntityPatchDto",
     "EntityPatchDtoDict",
     "EnvironmentDto",
@@ -605,15 +667,25 @@ __all__ = [
     "EventOutcomeDto",
     "EventOutcomeDtoDict",
     "EventResultDto",
-    "EventResultDto2",
-    "EventResultDto2Dict",
+    "EventResultDtoAuditLogDto",
+    "EventResultDtoAuditLogDtoDict",
     "EventResultDtoDict",
     "GcpAttestationDto",
     "GcpAttestationDtoDict",
     "GenericResponseDto",
-    "GenericResponseDto1",
-    "GenericResponseDto1Dict",
     "GenericResponseDtoDict",
+    "GenericResponseDtoEdgeApiAuth",
+    "GenericResponseDtoEdgeApiAuthDict",
+    "GenericResponseDtoEdgeApiGetCredentials",
+    "GenericResponseDtoEdgeApiGetCredentialsDict",
+    "GenericResponseDtoError",
+    "GenericResponseDtoErrorDict",
+    "GenericResponseDtoGetSignonPolicy",
+    "GenericResponseDtoGetSignonPolicyDict",
+    "GenericResponseDtoPutMfaSignonPolicy",
+    "GenericResponseDtoPutMfaSignonPolicyDict",
+    "GenericResponseDtoPutSsoSignonPolicy",
+    "GenericResponseDtoPutSsoSignonPolicyDict",
     "GeoIpAccessConditionDto",
     "GeoIpAccessConditionDtoDict",
     "GeoIpAccessConditionLocationDto",
@@ -639,8 +711,8 @@ __all__ = [
     "Integration",
     "IntegrationDict",
     "IntegrationDto",
-    "IntegrationDto2",
-    "IntegrationDto2Dict",
+    "IntegrationDtoAccessConditionDto",
+    "IntegrationDtoAccessConditionDtoDict",
     "IntegrationDtoDict",
     "IntegrationDtoIntegrationListDto",
     "IntegrationDtoIntegrationListDtoDict",
@@ -765,13 +837,13 @@ __all__ = [
     "SensorsDto",
     "SensorsDtoDict",
     "ServerWorkloadDetails",
-    "ServerWorkloadDetails1",
-    "ServerWorkloadDetails1Dict",
+    "ServerWorkloadDetailsCredentialsRequest",
+    "ServerWorkloadDetailsCredentialsRequestDict",
     "ServerWorkloadDetailsDict",
     "ServerWorkloadExternalDto",
-    "ServerWorkloadExternalDto1",
-    "ServerWorkloadExternalDto1Dict",
     "ServerWorkloadExternalDtoDict",
+    "ServerWorkloadExternalDtoPolicyExternalDto",
+    "ServerWorkloadExternalDtoPolicyExternalDtoDict",
     "ServerWorkloadListDto",
     "ServerWorkloadListDtoDict",
     "SettingDto",
@@ -809,8 +881,8 @@ __all__ = [
     "TokenDto",
     "TokenDtoDict",
     "TrustProviderDto",
-    "TrustProviderDto2",
-    "TrustProviderDto2Dict",
+    "TrustProviderDtoAgentControllerDto",
+    "TrustProviderDtoAgentControllerDtoDict",
     "TrustProviderDtoDict",
     "TrustProviderItemDto",
     "TrustProviderItemDtoDict",
@@ -827,8 +899,8 @@ __all__ = [
     "TrustProviderSecretSlimDto",
     "TrustProviderSecretSlimDtoDict",
     "UserAgentDto",
-    "UserAgentDto2",
-    "UserAgentDto2Dict",
+    "UserAgentDtoAuditClientDto",
+    "UserAgentDtoAuditClientDtoDict",
     "UserAgentDtoDict",
     "UserDto",
     "UserDtoDict",
@@ -845,19 +917,19 @@ __all__ = [
     "WizIntegrationDto",
     "WizIntegrationDtoDict",
     "WorkloadExternalDto",
-    "WorkloadExternalDto1",
-    "WorkloadExternalDto1Dict",
-    "WorkloadExternalDto3",
-    "WorkloadExternalDto3Dict",
     "WorkloadExternalDtoDict",
+    "WorkloadExternalDtoPolicyDto",
+    "WorkloadExternalDtoPolicyDtoDict",
+    "WorkloadExternalDtoPolicyDtoVariantEvtsdy",
+    "WorkloadExternalDtoPolicyDtoVariantEvtsdyDict",
     "WorkloadServiceAuthenticationDto",
-    "WorkloadServiceAuthenticationDto2",
-    "WorkloadServiceAuthenticationDto2Dict",
     "WorkloadServiceAuthenticationDtoDict",
+    "WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto",
+    "WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDtoDict",
     "WorkloadServiceEndpointDto",
-    "WorkloadServiceEndpointDto2",
-    "WorkloadServiceEndpointDto2Dict",
     "WorkloadServiceEndpointDtoDict",
+    "WorkloadServiceEndpointDtoServerWorkloadExternalDto",
+    "WorkloadServiceEndpointDtoServerWorkloadExternalDtoDict",
 ]
 
 ResourceSetDto.model_rebuild()

@@ -8,8 +8,11 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .policy_note_dto import PolicyNoteDto, PolicyNoteDtoDict
 from .tag_dto import TagDto, TagDtoDict
-from .workload_external_dto1 import WorkloadExternalDto1, WorkloadExternalDto1Dict
-from .workload_external_dto3 import WorkloadExternalDto3, WorkloadExternalDto3Dict
+from .workload_external_dto_policy_dto import WorkloadExternalDtoPolicyDto, WorkloadExternalDtoPolicyDtoDict
+from .workload_external_dto_policy_dto_variant_evtsdy import (
+    WorkloadExternalDtoPolicyDtoVariantEvtsdy,
+    WorkloadExternalDtoPolicyDtoVariantEvtsdyDict,
+)
 
 
 class PolicyDto(SdkBaseModel):
@@ -53,10 +56,14 @@ class PolicyDto(SdkBaseModel):
     server_workload: UUID = Field(alias="serverWorkload")
     """Server Workload associated with this Access Policy"""
 
-    client_workload_details: Optional[WorkloadExternalDto3] = Field(default=UNSET, alias="clientWorkloadDetails")
+    client_workload_details: Optional[WorkloadExternalDtoPolicyDtoVariantEvtsdy] = Field(
+        default=UNSET, alias="clientWorkloadDetails"
+    )
     """Details of the Client Workload associated with this Access Policy"""
 
-    server_workload_details: Optional[WorkloadExternalDto1] = Field(default=UNSET, alias="serverWorkloadDetails")
+    server_workload_details: Optional[WorkloadExternalDtoPolicyDto] = Field(
+        default=UNSET, alias="serverWorkloadDetails"
+    )
     """Details of the Server Workload associated with this Access Policy"""
 
     policy_notes: OptionalNullable[list[PolicyNoteDto]] = Field(default=UNSET, alias="policyNotes")
@@ -80,6 +87,6 @@ class PolicyDtoDict(TypedDict):
     content_security: NotRequired[list[UUID] | None]
     client_workload: UUID
     server_workload: UUID
-    client_workload_details: NotRequired[WorkloadExternalDto3Dict]
-    server_workload_details: NotRequired[WorkloadExternalDto1Dict]
+    client_workload_details: NotRequired[WorkloadExternalDtoPolicyDtoVariantEvtsdyDict]
+    server_workload_details: NotRequired[WorkloadExternalDtoPolicyDtoDict]
     policy_notes: NotRequired[list[PolicyNoteDtoDict] | None]

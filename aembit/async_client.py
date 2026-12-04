@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -48,15 +49,15 @@ from .base_client import DEFAULT_TIMEOUT, BaseAembitClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
+    AsyncBearerAuthScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
     AsyncSdkHook,
     AsyncSdkHooksDict,
-    BearerAuthScheme,
     LoggingOptionsOrDict,
     RetryOptionsOrDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -71,8 +72,8 @@ class AsyncAembitClient(BaseAembitClient[AsyncRawClient]):
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        bearer_auth: str | None = None,
-        edge_api_auth: str | None = None,
+        bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
+        edge_api_auth: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
         super().__init__(
             base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -93,9 +94,19 @@ class AsyncAembitClient(BaseAembitClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("AEMBIT_BEARER_AUTH", "").strip() or None
+        if edge_api_auth is None:
+            edge_api_auth = os.environ.get("AEMBIT_EDGE_API_AUTH", "").strip() or None
         self._auth = AsyncAuthSchemes(
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
-            edge_api_auth=BearerAuthScheme(edge_api_auth) if edge_api_auth is not None else no_auth,
+            bearer_auth=(
+                AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
+            edge_api_auth=(
+                AsyncBearerAuthScheme(edge_api_auth)
+                if edge_api_auth is not None
+                else UnconfiguredAuthScheme("edge_api_auth")
+            ),
         )
 
     @cached_property

@@ -7,7 +7,10 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .tag_dto import TagDto, TagDtoDict
-from .workload_service_endpoint_dto2 import WorkloadServiceEndpointDto2, WorkloadServiceEndpointDto2Dict
+from .workload_service_endpoint_dto_server_workload_external_dto import (
+    WorkloadServiceEndpointDtoServerWorkloadExternalDto,
+    WorkloadServiceEndpointDtoServerWorkloadExternalDtoDict,
+)
 
 
 class ServerWorkloadExternalDto(SdkBaseModel):
@@ -33,7 +36,7 @@ class ServerWorkloadExternalDto(SdkBaseModel):
     resource_set: UUID = Field(alias="resourceSet")
     """ID of the Resource Set in which this Access Entity exists"""
 
-    service_endpoint: WorkloadServiceEndpointDto2 = Field(alias="serviceEndpoint")
+    service_endpoint: WorkloadServiceEndpointDtoServerWorkloadExternalDto = Field(alias="serviceEndpoint")
     """Service Endpoint of the Server Workload"""
 
     type_: OptionalNullable[str] = Field(default=UNSET, alias="type")
@@ -54,6 +57,6 @@ class ServerWorkloadExternalDtoDict(TypedDict):
     created_by: NotRequired[str | None]
     modified_by: NotRequired[str | None]
     resource_set: UUID
-    service_endpoint: WorkloadServiceEndpointDto2Dict
+    service_endpoint: WorkloadServiceEndpointDtoServerWorkloadExternalDtoDict
     type_: NotRequired[str | None]
     access_policy_count: NotRequired[int]

@@ -4,7 +4,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .user_agent_dto2 import UserAgentDto2, UserAgentDto2Dict
+from .user_agent_dto_audit_client_dto import UserAgentDtoAuditClientDto, UserAgentDtoAuditClientDtoDict
 
 
 class AuditClientDto(SdkBaseModel):
@@ -15,10 +15,10 @@ class AuditClientDto(SdkBaseModel):
     ip_address: OptionalNullable[str] = Field(default=UNSET, alias="ipAddress")
     """IP Address of the remote client"""
 
-    user_agent: Optional[UserAgentDto2] = Field(default=UNSET, alias="userAgent")
+    user_agent: Optional[UserAgentDtoAuditClientDto] = Field(default=UNSET, alias="userAgent")
     """HTTP User Agent of the remote client"""
 
 
 class AuditClientDtoDict(TypedDict):
     ip_address: NotRequired[str | None]
-    user_agent: NotRequired[UserAgentDto2Dict]
+    user_agent: NotRequired[UserAgentDtoAuditClientDtoDict]

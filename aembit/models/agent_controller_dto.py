@@ -8,7 +8,10 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Date, Optional, OptionalNullable, SdkBaseModel
 from .agent_controller_tag_dto import AgentControllerTagDto, AgentControllerTagDtoDict
 from .agent_controller_tls_certificate_dto import AgentControllerTlsCertificateDto, AgentControllerTlsCertificateDtoDict
-from .trust_provider_dto2 import TrustProviderDto2, TrustProviderDto2Dict
+from .trust_provider_dto_agent_controller_dto import (
+    TrustProviderDtoAgentControllerDto,
+    TrustProviderDtoAgentControllerDtoDict,
+)
 
 
 class AgentControllerDto(SdkBaseModel):
@@ -48,7 +51,7 @@ class AgentControllerDto(SdkBaseModel):
     trust_provider_id: OptionalNullable[UUID] = Field(default=UNSET, alias="trustProviderId")
     """Trust Provider ID of the Agent Controller used for attested authentication"""
 
-    trust_provider: Optional[TrustProviderDto2] = Field(default=UNSET, alias="trustProvider")
+    trust_provider: Optional[TrustProviderDtoAgentControllerDto] = Field(default=UNSET, alias="trustProvider")
     """Trust Provider of the Agent Controller used for attested authentication"""
 
     modified_at: Optional[Date] = Field(default=UNSET, alias="modifiedAt")
@@ -78,7 +81,7 @@ class AgentControllerDtoDict(TypedDict):
     tags: NotRequired[list[AgentControllerTagDtoDict] | None]
     tls_certificates: NotRequired[list[AgentControllerTlsCertificateDtoDict] | None]
     trust_provider_id: NotRequired[UUID | None]
-    trust_provider: NotRequired[TrustProviderDto2Dict]
+    trust_provider: NotRequired[TrustProviderDtoAgentControllerDtoDict]
     modified_at: NotRequired[Date]
     is_healthy: NotRequired[bool]
     last_reported_uptime: NotRequired[int]

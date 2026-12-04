@@ -4,7 +4,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .client_workload_details1 import ClientWorkloadDetails1, ClientWorkloadDetails1Dict
+from .client_workload_details_auth_request import ClientWorkloadDetailsAuthRequest, ClientWorkloadDetailsAuthRequestDict
 
 
 class AuthRequest(SdkBaseModel):
@@ -18,10 +18,10 @@ class AuthRequest(SdkBaseModel):
     'aembit:{stack}:{tenant}:identity:{type}:{uuid}' Where to find it: In the Aembit Admin UI, navigate to 'Trust
     Providers', select your provider, and copy the value from the 'ID' field."""
 
-    client: ClientWorkloadDetails1
+    client: ClientWorkloadDetailsAuthRequest
     """Client Workload identifiers for authentication"""
 
 
 class AuthRequestDict(TypedDict):
     client_id: str
-    client: ClientWorkloadDetails1Dict
+    client: ClientWorkloadDetailsAuthRequestDict

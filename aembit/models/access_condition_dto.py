@@ -6,7 +6,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .integration_dto2 import IntegrationDto2, IntegrationDto2Dict
+from .integration_dto_access_condition_dto import IntegrationDtoAccessConditionDto, IntegrationDtoAccessConditionDtoDict
 from .json_node import JsonNode, JsonNodeDict
 from .tag_dto import TagDto, TagDtoDict
 
@@ -37,7 +37,7 @@ class AccessConditionDto(SdkBaseModel):
     integration_id: Optional[UUID] = Field(default=UNSET, alias="integrationID")
     """ID of the Integration Entity used by this Access Condition"""
 
-    integration: Optional[IntegrationDto2] = UNSET
+    integration: Optional[IntegrationDtoAccessConditionDto] = UNSET
     """Integration Entity used by this Access Condition"""
 
     conditions: dict[str, JsonNode]
@@ -61,7 +61,7 @@ class AccessConditionDtoDict(TypedDict):
     modified_by: NotRequired[str | None]
     resource_set: UUID
     integration_id: NotRequired[UUID]
-    integration: NotRequired[IntegrationDto2Dict]
+    integration: NotRequired[IntegrationDtoAccessConditionDtoDict]
     conditions: dict[str, JsonNodeDict]
     access_policy_count: NotRequired[int]
     integration_type: NotRequired[str | None]

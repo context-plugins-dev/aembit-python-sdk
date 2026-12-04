@@ -7,8 +7,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .entity_meta_dto import EntityMetaDto, EntityMetaDtoDict
-from .entity_meta_dto1 import EntityMetaDto1, EntityMetaDto1Dict
-from .entity_meta_dto2 import EntityMetaDto2, EntityMetaDto2Dict
+from .entity_meta_dto_get_policy_dto import EntityMetaDtoGetPolicyDto, EntityMetaDtoGetPolicyDtoDict
+from .entity_meta_dto_get_policy_dto_variant_xsdrvt import (
+    EntityMetaDtoGetPolicyDtoVariantXsdrvt,
+    EntityMetaDtoGetPolicyDtoVariantXsdrvtDict,
+)
 from .tag_dto import TagDto, TagDtoDict
 
 
@@ -35,10 +38,10 @@ class GetPolicyDto(SdkBaseModel):
     resource_set: UUID = Field(alias="resourceSet")
     """ID of the Resource Set in which this Access Entity exists"""
 
-    client_workload: Optional[EntityMetaDto1] = Field(default=UNSET, alias="clientWorkload")
+    client_workload: Optional[EntityMetaDtoGetPolicyDto] = Field(default=UNSET, alias="clientWorkload")
     """Client Workload associated with this Access Policy"""
 
-    server_workload: Optional[EntityMetaDto2] = Field(default=UNSET, alias="serverWorkload")
+    server_workload: Optional[EntityMetaDtoGetPolicyDtoVariantXsdrvt] = Field(default=UNSET, alias="serverWorkload")
     """Server Workload associated with this Access Policy"""
 
     trust_providers: OptionalNullable[list[EntityMetaDto]] = Field(default=UNSET, alias="trustProviders")
@@ -65,8 +68,8 @@ class GetPolicyDtoDict(TypedDict):
     created_by: NotRequired[str | None]
     modified_by: NotRequired[str | None]
     resource_set: UUID
-    client_workload: NotRequired[EntityMetaDto1Dict]
-    server_workload: NotRequired[EntityMetaDto2Dict]
+    client_workload: NotRequired[EntityMetaDtoGetPolicyDtoDict]
+    server_workload: NotRequired[EntityMetaDtoGetPolicyDtoVariantXsdrvtDict]
     trust_providers: NotRequired[list[EntityMetaDtoDict] | None]
     credential_providers: NotRequired[list[EntityMetaDtoDict] | None]
     access_conditions: NotRequired[list[EntityMetaDtoDict] | None]

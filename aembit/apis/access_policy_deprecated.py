@@ -656,7 +656,8 @@ class AccessPolicyDeprecatedWithRawResponse(BaseRawResponse[RawClient, Server]):
                 "/api/v1/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}"
             ),
             path_params=[
-                param[UUID]("clientWorkloadId", client_workload_id), param[UUID]("serverWorkloadId", server_workload_id)
+                param[UUID]("clientWorkloadId", client_workload_id),
+                param[UUID]("serverWorkloadId", server_workload_id),
             ],
             headers=[param[UUID | None]("X-Aembit-ResourceSet", x_aembit_resource_set)],
             decoder=json_decoder[PolicyExternalDto],
@@ -915,7 +916,8 @@ class AsyncAccessPolicyDeprecatedWithRawResponse(BaseRawResponse[AsyncRawClient,
                 "/api/v1/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}"
             ),
             path_params=[
-                param[UUID]("clientWorkloadId", client_workload_id), param[UUID]("serverWorkloadId", server_workload_id)
+                param[UUID]("clientWorkloadId", client_workload_id),
+                param[UUID]("serverWorkloadId", server_workload_id),
             ],
             headers=[param[UUID | None]("X-Aembit-ResourceSet", x_aembit_resource_set)],
             decoder=async_json_decoder[PolicyExternalDto],

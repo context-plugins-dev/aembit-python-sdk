@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 
 from pydantic import Tag
 
-from ...core import WireDiscriminator
+from ...core import Unknown, WireDiscriminator
 from ..cp_aws_sts_v2_dto import CpAwsStsV2Dto, CpAwsStsV2DtoDict
 from ..cp_git_lab_managed_account_dto import CpGitLabManagedAccountDto, CpGitLabManagedAccountDtoDict
 from ..cp_type_aembit_access_token_v2_dto import CpTypeAembitAccessTokenV2Dto, CpTypeAembitAccessTokenV2DtoDict
@@ -45,6 +45,7 @@ CredentialProviderV2Dto: TypeAlias = Annotated[
         | Annotated[CpAwsStsV2Dto, Tag("aws-sts-oidc")]
         | Annotated[CpTypeApiKeyUiv2Dto, Tag("apikey")]
         | Annotated[CpTypeAzureEntraFederationV2Dto, Tag("azure-entra-federation")]
+        | Unknown
     ),
     WireDiscriminator("type"),
 ]

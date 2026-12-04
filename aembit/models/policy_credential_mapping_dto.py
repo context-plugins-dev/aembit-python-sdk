@@ -6,7 +6,9 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, SdkBaseModel
-from .enums.policy_credential_provider_mapping_types2 import PolicyCredentialProviderMappingTypes2OrStr
+from .enums.policy_credential_provider_mapping_types_policy_credential_mapping_dto import (
+    PolicyCredentialProviderMappingTypesPolicyCredentialMappingDtoOrStr,
+)
 
 
 class PolicyCredentialMappingDto(SdkBaseModel):
@@ -17,7 +19,7 @@ class PolicyCredentialMappingDto(SdkBaseModel):
     credential_provider_id: UUID = Field(alias="credentialProviderId")
     """CredentialProviderId"""
 
-    mapping_type: PolicyCredentialProviderMappingTypes2OrStr = Field(alias="mappingType")
+    mapping_type: PolicyCredentialProviderMappingTypesPolicyCredentialMappingDtoOrStr = Field(alias="mappingType")
     """Mapping Type"""
 
     access_key_id: OptionalNullable[str] = Field(default=UNSET, alias="accessKeyId")
@@ -41,7 +43,7 @@ class PolicyCredentialMappingDto(SdkBaseModel):
 
 class PolicyCredentialMappingDtoDict(TypedDict):
     credential_provider_id: UUID
-    mapping_type: PolicyCredentialProviderMappingTypes2OrStr
+    mapping_type: PolicyCredentialProviderMappingTypesPolicyCredentialMappingDtoOrStr
     access_key_id: NotRequired[str | None]
     account_name: NotRequired[str | None]
     header_name: NotRequired[str | None]

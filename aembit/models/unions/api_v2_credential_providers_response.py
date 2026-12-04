@@ -1,7 +1,10 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
+from pydantic import Field
+
+from ...core import Unknown
 from ..cp_aws_sts_v2_dto import CpAwsStsV2Dto, CpAwsStsV2DtoDict
 from ..cp_git_lab_managed_account_dto import CpGitLabManagedAccountDto, CpGitLabManagedAccountDtoDict
 from ..cp_type_aembit_access_token_v2_dto import CpTypeAembitAccessTokenV2Dto, CpTypeAembitAccessTokenV2DtoDict
@@ -27,38 +30,42 @@ from ..cp_type_username_password_uiv2_dto import CpTypeUsernamePasswordUiv2Dto, 
 from ..cp_type_vault_client_token_v2_dto import CpTypeVaultClientTokenV2Dto, CpTypeVaultClientTokenV2DtoDict
 from .credential_provider_v2_dto import CredentialProviderV2Dto, CredentialProviderV2DtoDict
 
-ApiV2CredentialProvidersResponse: TypeAlias = (
-    CredentialProviderV2Dto
-    | CpTypeAembitAccessTokenV2Dto
-    | CpTypeApiKeyUiv2Dto
-    | CpAwsStsV2Dto
-    | CpTypeAzureEntraFederationV2Dto
-    | CpTypeAzureKeyVaultValueDto
-    | CpTypeClaudeWifV2Dto
-    | CpTypeGoogleWorkflowIdFederationV2Dto
-    | CpGitLabManagedAccountDto
-    | CpTypeOAuth2AuthorizationCodeUiv2Dto
-    | CpTypeOAuth2ClientCredentialsUiv2Dto
-    | CpTypeOpenAiWifV2Dto
-    | CpTypeJwtTokenV2Dto
-    | CpTypeUsernamePasswordUiv2Dto
-    | CpTypeVaultClientTokenV2Dto
-)
+ApiV2CredentialProvidersResponse: TypeAlias = Annotated[
+    (
+        CpTypeVaultClientTokenV2Dto
+        | CpTypeAzureEntraFederationV2Dto
+        | CpTypeJwtTokenV2Dto
+        | CpTypeClaudeWifV2Dto
+        | CpTypeOAuth2AuthorizationCodeUiv2Dto
+        | CpTypeAembitAccessTokenV2Dto
+        | CpGitLabManagedAccountDto
+        | CpTypeGoogleWorkflowIdFederationV2Dto
+        | CpTypeOAuth2ClientCredentialsUiv2Dto
+        | CpTypeOpenAiWifV2Dto
+        | CpTypeUsernamePasswordUiv2Dto
+        | CpTypeApiKeyUiv2Dto
+        | CpAwsStsV2Dto
+        | CpTypeAzureKeyVaultValueDto
+        | CredentialProviderV2Dto
+        | Unknown
+    ),
+    Field(union_mode="left_to_right"),
+]
 
 ApiV2CredentialProvidersResponseDict: TypeAlias = (
-    CredentialProviderV2DtoDict
-    | CpTypeAembitAccessTokenV2DtoDict
-    | CpTypeApiKeyUiv2DtoDict
-    | CpAwsStsV2DtoDict
+    CpTypeVaultClientTokenV2DtoDict
     | CpTypeAzureEntraFederationV2DtoDict
-    | CpTypeAzureKeyVaultValueDtoDict
+    | CpTypeJwtTokenV2DtoDict
     | CpTypeClaudeWifV2DtoDict
-    | CpTypeGoogleWorkflowIdFederationV2DtoDict
-    | CpGitLabManagedAccountDtoDict
     | CpTypeOAuth2AuthorizationCodeUiv2DtoDict
+    | CpTypeAembitAccessTokenV2DtoDict
+    | CpGitLabManagedAccountDtoDict
+    | CpTypeGoogleWorkflowIdFederationV2DtoDict
     | CpTypeOAuth2ClientCredentialsUiv2DtoDict
     | CpTypeOpenAiWifV2DtoDict
-    | CpTypeJwtTokenV2DtoDict
     | CpTypeUsernamePasswordUiv2DtoDict
-    | CpTypeVaultClientTokenV2DtoDict
+    | CpTypeApiKeyUiv2DtoDict
+    | CpAwsStsV2DtoDict
+    | CpTypeAzureKeyVaultValueDtoDict
+    | CredentialProviderV2DtoDict
 )

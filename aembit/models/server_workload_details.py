@@ -4,7 +4,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.transport_protocol2 import TransportProtocol2OrStr
+from .enums.transport_protocol_server_workload_details import TransportProtocolServerWorkloadDetailsOrStr
 
 
 class ServerWorkloadDetails(SdkBaseModel):
@@ -13,7 +13,9 @@ class ServerWorkloadDetails(SdkBaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    transport_protocol: Optional[TransportProtocol2OrStr] = Field(default=UNSET, alias="transportProtocol")
+    transport_protocol: Optional[TransportProtocolServerWorkloadDetailsOrStr] = Field(
+        default=UNSET, alias="transportProtocol"
+    )
     """The protocol used to connect to the target resource. Default is TCP."""
 
     host: OptionalNullable[str] = UNSET
@@ -24,6 +26,6 @@ class ServerWorkloadDetails(SdkBaseModel):
 
 
 class ServerWorkloadDetailsDict(TypedDict):
-    transport_protocol: NotRequired[TransportProtocol2OrStr]
+    transport_protocol: NotRequired[TransportProtocolServerWorkloadDetailsOrStr]
     host: NotRequired[str | None]
     port: NotRequired[int]
